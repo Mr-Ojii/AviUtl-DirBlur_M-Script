@@ -42,7 +42,8 @@ void main() {
 
     }
 
-    color.rgb /= color.a;
+    float is_zero = step(color.a, 0.0);
+    color.rgb = mix(color.rgb / max(color.a, 0.0001), vec3(0.0), is_zero);
     color.a /= cnt;
-    FragColor = color;
+    FragColor = clamp(color, 0.0, 1.0);
 }
